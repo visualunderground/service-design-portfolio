@@ -1,4 +1,8 @@
 ---
 const { label, value, description } = Astro.props;
 ---
-<article class="metric"><strong>{value}</strong><p>{label}</p>{description && <p>{description}</p>}</article>
+<article class="metric">
+  <p class="metric-label">{label}</p>
+  <strong class="metric-value">{value}</strong>
+  {description && <p class="metric-description">{description}</p>}
+</article>
