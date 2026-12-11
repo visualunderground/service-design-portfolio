@@ -1,0 +1,35 @@
+---
+import Link from './Link.astro';
+---
+
+<footer class="site-footer">
+  <nav aria-label="Social media">
+    <Link href="https://www.linkedin.com/in/tcarrington/">LinkedIn</Link>
+    <Link href="https://www.instagram.com/vis_underground/">Instagram</Link>
+    <Link href="https://medium.com/@tom_carrington">Medium</Link>
+  </nav>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 1.875rem 1.5rem;
+    background: var(--surface);
+    font: .875rem/1.375rem var(--sans);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+  }
+
+  nav :global(a) {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  nav :global(a:is(:hover, :focus-visible, :active)) {
+    color: #000;
+    background: var(--yellow);
+  }
+</style>

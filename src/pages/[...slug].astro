@@ -9,6 +9,7 @@ import DesignProblem from '../components/DesignProblem.astro';
 import Video from '../components/Video.astro';
 import Attachment from '../components/Attachment.astro';
 import ProjectDetails from '../components/ProjectDetails.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/portfolio.css';
 
 export function getStaticPaths() {
@@ -82,6 +83,7 @@ const components = {
     {frontmatter.cover && frontmatter.showCover !== false && <Figure src={frontmatter.cover} alt="" />}
     <Content components={components} />
   </main>
+  <SiteFooter />
   <script>
     const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
     menu?.addEventListener('keydown', (event) => {
