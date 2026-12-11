@@ -13,7 +13,7 @@ import Link from './Link.astro';
 <style>
   .site-footer {
     padding: 1.875rem 1.5rem;
-    background: var(--surface);
+    background: var(--surface-footer);
     font: .875rem/1.375rem var(--sans);
   }
 
@@ -29,7 +29,7 @@ import Link from './Link.astro';
   }
 
   nav :global(a:is(:hover, :focus-visible, :active)) {
-    color: #000;
-    background: var(--yellow);
+    color: var(--emphasis);
+    background: var(--link-highlight);
   }
 </style>
