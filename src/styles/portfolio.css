@@ -236,7 +236,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
 }
 .editorial .design-challenge {
   margin-block: var(--editorial-challenge);
-  padding: 1.25rem;
+  padding: .625rem 0;
   border-color: transparent;
   background: transparent;
   color: var(--yellow);
@@ -302,7 +302,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
     --editorial-challenge: 2.25rem;
     --editorial-media: 4rem;
   }
-  .editorial .design-challenge { padding: 1.5rem; }
+  .editorial .design-challenge { padding-block: .75rem; }
   .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .metric-value { font-size: 2.5rem; line-height: 2rem; }
   .editorial figcaption { font-size: .9375rem; line-height: 1.5rem; }
