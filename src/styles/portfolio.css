@@ -247,8 +247,27 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
 .editorial section { margin-block: var(--editorial-paragraph); }
 .editorial section:has(> div > figure) { margin-block: var(--editorial-media); }
 .editorial section > div > figure { margin-block: 0; }
-.project-details { display: none; }
-.editorial section:has(> div > .project-details) { display: block; }
+.project-details {
+  --project-details-spacing: 2rem;
+  --project-details-field-gap: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: min(100%, var(--measure));
+  margin: var(--project-details-spacing) auto calc(var(--project-details-spacing) + .25rem);
+  color: var(--prose);
+  font: 400 .9375rem/1.5rem var(--sans);
+}
+.project-details dl, .project-details dd { margin: 0; }
+.project-details dl > div + div { margin-top: var(--project-details-field-gap); }
+.project-details dt {
+  margin-bottom: .5rem;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+.editorial .project-details ul { list-style: none; padding: 0; }
+.editorial .project-details + h2 { margin-top: 0; }
 .editorial .gallery img { aspect-ratio: 4 / 3; object-fit: contain; }
 .metrics {
   display: grid;
@@ -280,6 +299,12 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
 
 @media (min-width: 23rem) { :root { --gutter: 1.5rem; } }
 @media (min-width: 40rem) {
+  .project-details {
+    --project-details-spacing: 2.5rem;
+    --project-details-field-gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
   :root { --gutter: 2rem; --section-gap: 3rem; }
   .editorial { --editorial-top: 4.5rem; --editorial-bottom: 5rem; }
   .desktop-nav { display: flex; }
@@ -310,6 +335,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   .editorial .article-subtitle { font-size: 1.25rem; line-height: 1.6; }
 }
 @media (min-width: 60rem) {
+  .project-details { --project-details-spacing: 2.75rem; column-gap: 5.125rem; }
   :root { --gutter: clamp(2rem, calc(11.667vw - 5rem), 3.75rem); }
   .hero-desktop-break { display: initial; }
   .home-hero p { font-size: 1.375rem; line-height: 1.875rem; }

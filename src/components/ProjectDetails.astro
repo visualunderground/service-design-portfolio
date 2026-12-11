@@ -1,1 +1,30 @@
-<aside class="project-details"><slot /></aside>
+---
+interface Props {
+  organisation: string;
+  stakeholders: string;
+  contributions: string[];
+}
+
+const { organisation, stakeholders, contributions } = Astro.props;
+---
+
+<div class="project-details">
+  <dl>
+    <div>
+      <dt>Organisation</dt>
+      <dd>{organisation}</dd>
+    </div>
+    <div>
+      <dt>Stakeholders</dt>
+      <dd>{stakeholders}</dd>
+    </div>
+  </dl>
+  <dl>
+    <dt>Contribution</dt>
+    <dd>
+      <ul role="list">
+        {contributions.map(contribution => <li>{contribution}</li>)}
+      </ul>
+    </dd>
+  </dl>
+</div>
