@@ -263,7 +263,6 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   align-content: start;
   gap: .5rem;
   min-width: 0;
-  padding-block: 1rem;
   overflow-wrap: anywhere;
 }
 .metric-value {
