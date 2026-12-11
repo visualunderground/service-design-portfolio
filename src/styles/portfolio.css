@@ -258,8 +258,8 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   padding-block: .5rem .75rem;
 }
 .metric { display: grid; align-content: start; gap: .5rem; min-width: 0; }
-.metric-label { color: var(--heading); font: 500 .8125rem/1.25rem var(--sans); }
-.metric-value { color: var(--yellow); font: 600 1.5rem/2rem var(--sans); }
+.metric-label { color: var(--prose); font: 500 .8125rem/1.25rem var(--sans); }
+.metric-value { color: var(--yellow); font: 700 1.875rem/1.375rem var(--sans); }
 .metric-description { color: var(--muted); font: .875rem/1.3125rem var(--sans); }
 .video { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 
@@ -288,6 +288,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   }
   .editorial .design-challenge { padding: 1.5rem; }
   .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metric-value { font-size: 2.5rem; line-height: 2rem; }
   .editorial figcaption { font-size: .9375rem; line-height: 1.5rem; }
   .editorial h1 { font-size: 2.75rem; line-height: 1.2727; }
   .editorial h2 { font-size: 1.875rem; line-height: 1.333; }
