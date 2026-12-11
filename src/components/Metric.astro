@@ -1,8 +1,13 @@
 ---
-const { label, value, description } = Astro.props;
+interface Props {
+  value: string;
+  description?: string;
+  emphasis?: boolean;
+}
+
+const { value, description, emphasis = true } = Astro.props;
 ---
 <article class="metric">
-  <p class="metric-label">{label}</p>
-  <strong class="metric-value">{value}</strong>
+  <strong class:list={["metric-value", { "metric-value-emphasis": emphasis }]}>{value}</strong>
   {description && <p class="metric-description">{description}</p>}
 </article>
