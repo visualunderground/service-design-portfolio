@@ -210,6 +210,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
 .editorial h2 { font-size: 1.5625rem; line-height: 1.36; }
 .editorial h3 { font-size: 1.25rem; line-height: 1.4; }
 .editorial :is(h1, h2, h3) + :is(p, ul, ol) { margin-top: var(--editorial-heading-gap); }
+.editorial > h1 + .article-subtitle { margin-top: 0; }
 .editorial h3 + :is(p, ul, ol) { margin-top: calc(var(--editorial-heading-gap) - .5rem); }
 .editorial :is(p, ul, ol) + :is(p, ul, ol) { margin-top: var(--editorial-paragraph); }
 .editorial hr { margin-block: var(--editorial-section); }
