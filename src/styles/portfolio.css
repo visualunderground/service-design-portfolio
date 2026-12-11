@@ -16,6 +16,7 @@
   --serif: Literata, Georgia, serif;
   --outer: 67.5rem;
   --measure: 47.5rem;
+  --card-radius: .5rem;
   --gutter: 1rem;
   --header-height: 3.375rem;
   --article-size: 1.125rem;
@@ -168,7 +169,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   display: block;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: .5rem;
+  border-radius: var(--card-radius);
   text-decoration: none;
 }
 .project-card:is(:hover, :focus-visible) { background: var(--surface-hover); }
@@ -242,7 +243,13 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   color: var(--yellow);
 }
 .editorial figure { margin-block: var(--editorial-media); }
+.editorial figure:has(img):not(.gallery figure),
+.editorial section:has(> div > figure img) {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
 .editorial figure img { margin-inline: auto; }
+.editorial img:not(.gallery img) { border-radius: var(--card-radius); }
 .editorial figcaption { text-align: center; }
 .editorial section { margin-block: var(--editorial-paragraph); }
 .editorial section:has(> div > figure) { margin-block: var(--editorial-media); }
