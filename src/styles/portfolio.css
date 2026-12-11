@@ -18,8 +18,8 @@
   --measure: 47.5rem;
   --gutter: 1rem;
   --header-height: 3.375rem;
-  --article-size: 1.25rem;
-  --article-leading: 1.6;
+  --article-size: 1.125rem;
+  --article-leading: calc(30 / 18);
   --section-gap: 2rem;
 }
 
@@ -219,7 +219,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   padding-block: .5rem;
   padding-inline-start: 1rem;
 }
-.editorial .article-subtitle { color: var(--muted); font: 1.25rem/1.5 var(--sans); }
+.editorial .article-subtitle { color: var(--muted); font: 1.125rem/calc(30 / 18) var(--sans); }
 .editorial :is(ul, ol) { padding-inline-start: 1.55em; }
 .editorial li + li { margin-top: .375rem; }
 .editorial a:is(:hover, :focus-visible, :active) { color: #000; background: var(--yellow); }
@@ -277,7 +277,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   .home-hero h1 { font-size: 2.25rem; line-height: 2.875rem; }
 }
 @media (min-width: 50rem) {
-  :root { --article-size: 1.375rem; --article-leading: 1.6364; }
+  :root { --article-size: 1.25rem; --article-leading: 1.8; }
   .editorial {
     --measure: 50rem;
     --editorial-section: 2.75rem;
@@ -292,7 +292,7 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
   .editorial h1 { font-size: 2.75rem; line-height: 1.2727; }
   .editorial h2 { font-size: 1.875rem; line-height: 1.333; }
   .editorial h3 { font-size: 1.5rem; line-height: 1.333; }
-  .editorial .article-subtitle { font-size: 1.375rem; line-height: 1.4545; }
+  .editorial .article-subtitle { font-size: 1.25rem; line-height: 1.6; }
 }
 @media (min-width: 60rem) {
   :root { --gutter: clamp(2rem, calc(11.667vw - 5rem), 3.75rem); }
