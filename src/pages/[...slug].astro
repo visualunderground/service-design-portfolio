@@ -8,7 +8,7 @@ import Metrics from '../components/Metrics.astro';
 import DesignProblem from '../components/DesignProblem.astro';
 import Video from '../components/Video.astro';
 import Attachment from '../components/Attachment.astro';
-import ProjectDetails from '../components/ProjectDetails.astro';
+import CaseStudyHero from '../components/CaseStudyHero.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/portfolio.css';
 
@@ -32,6 +32,7 @@ const slug = Astro.params.slug || '';
 const { Content, frontmatter } = Astro.props.page;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isHome = !slug;
+const isCaseStudy = slug.startsWith('projects/');
 const navigation = [['', 'Work'], ['about', 'About'], ['photos', 'Photos']];
 const navigationLinks = navigation.map(([route, label]) => ({
   label,
@@ -48,7 +49,6 @@ const components = {
   Principle: 'article',
   ApproachPrinciple: 'article',
   Challenge: DesignProblem,
-  ProjectDetails,
   Metrics,
   Metric,
   Video,
@@ -77,12 +77,22 @@ const components = {
       </nav>
     </details>
   </header>
-  <main id="main" tabindex="-1" class:list={['site-main', { home: isHome, editorial: !isHome }]}>
-    {!isHome && <h1>{frontmatter.title}</h1>}
-    {frontmatter.subtitle && <p class="article-subtitle">{frontmatter.subtitle}</p>}
-    {frontmatter.cover && frontmatter.showCover !== false && <Figure src={frontmatter.cover} alt="" />}
-    <Content components={components} />
-  </main>
+  {isCaseStudy ? (
+    <main id="main" tabindex="-1">
+      <CaseStudyHero title={frontmatter.title} subtitle={frontmatter.subtitle} details={frontmatter.projectDetails} />
+      <div class="site-main editorial case-study-body">
+        {frontmatter.cover && frontmatter.showCover !== false && <Figure src={frontmatter.cover} alt="" />}
+        <Content components={components} />
+      </div>
+    </main>
+  ) : (
+    <main id="main" tabindex="-1" class:list={['site-main', { home: isHome, editorial: !isHome }]}>
+      {!isHome && <h1>{frontmatter.title}</h1>}
+      {frontmatter.subtitle && <p class="article-subtitle">{frontmatter.subtitle}</p>}
+      {frontmatter.cover && frontmatter.showCover !== false && <Figure src={frontmatter.cover} alt="" />}
+      <Content components={components} />
+    </main>
+  )}
   <SiteFooter />
   <script>
     const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');

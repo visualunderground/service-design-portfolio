@@ -1,0 +1,22 @@
+---
+import type { ComponentProps } from 'astro/types';
+import ProjectDetails from './ProjectDetails.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  details?: ComponentProps<typeof ProjectDetails>;
+}
+
+const { title, subtitle, details } = Astro.props;
+---
+
+<header class="case-study-hero">
+  <div class="case-study-hero__inner">
+    <div>
+      <h1>{title}</h1>
+      {subtitle && <p>{subtitle}</p>}
+    </div>
+    {details && <ProjectDetails {...details} />}
+  </div>
+</header>
