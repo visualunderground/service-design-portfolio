@@ -266,6 +266,71 @@ figcaption, .media-unavailable { margin-top: .5rem; color: var(--muted); font: .
 .editorial figure img { margin-inline: auto; }
 .editorial img:not(.gallery img) { border-radius: var(--card-radius); }
 .editorial figcaption { text-align: center; }
+.image-lightbox-trigger {
+  display: block;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--card-radius);
+  background: transparent;
+  cursor: zoom-in;
+}
+.image-lightbox {
+  inline-size: min(80rem, calc(100% - 2rem));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--page);
+  color: var(--prose);
+  overscroll-behavior: contain;
+}
+.image-lightbox::backdrop { background: rgb(32 38 46 / 72%); }
+html:has(.image-lightbox[open]) { overflow: hidden; }
+.image-lightbox__content {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+.image-lightbox__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.image-lightbox__controls h2,
+.image-lightbox__controls button {
+  margin: 0;
+  font: 400 .875rem/1.375rem var(--sans);
+}
+.image-lightbox__controls h2 { color: var(--muted); }
+.image-lightbox__controls button {
+  padding: .6875rem .75rem;
+  border: 0;
+  border-radius: var(--card-radius);
+  background: transparent;
+  color: var(--heading);
+  cursor: pointer;
+}
+.image-lightbox__controls button:hover { background: var(--surface-hover); }
+.image-lightbox__controls button:active { background: var(--surface-pressed); }
+.image-lightbox__image {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  justify-self: center;
+}
+.image-lightbox__caption {
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 400 .875rem/1.375rem var(--sans);
+}
+@media (min-width: 40rem) {
+  .image-lightbox__caption { font-size: .9375rem; line-height: 1.5rem; }
+}
 .editorial section { margin-block: var(--editorial-paragraph); }
 .editorial section:has(> div > figure) { margin-block: var(--editorial-media); }
 .editorial section > div > figure { margin-block: 0; }

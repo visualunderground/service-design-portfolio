@@ -1,0 +1,55 @@
+<dialog class="image-lightbox" aria-labelledby="image-lightbox-title">
+  <div class="image-lightbox__content">
+    <header class="image-lightbox__controls">
+      <h2 id="image-lightbox-title">Image detail</h2>
+      <form method="dialog">
+        <button type="submit" autofocus>Close</button>
+      </form>
+    </header>
+    <img class="image-lightbox__image" alt="" />
+    <p class="image-lightbox__caption" hidden></p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.image-lightbox');
+
+  if (dialog && typeof dialog.showModal === 'function') {
+    const enlarged = dialog.querySelector<HTMLImageElement>('.image-lightbox__image')!;
+    const caption = dialog.querySelector<HTMLParagraphElement>('.image-lightbox__caption')!;
+    let trigger: HTMLButtonElement | undefined;
+
+    for (const image of document.querySelectorAll<HTMLImageElement>('.editorial [data-portfolio-figure] > img')) {
+      const figure = image.parentElement!;
+      const description = figure.querySelector('figcaption')?.textContent?.trim();
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'image-lightbox-trigger';
+      button.setAttribute('aria-haspopup', 'dialog');
+      const label = image.alt || description;
+      button.setAttribute('aria-label', label ? `Enlarge image: ${label}` : 'Enlarge image');
+      image.replaceWith(button);
+      button.append(image);
+
+      button.addEventListener('click', () => {
+        trigger = button;
+        enlarged.alt = image.alt;
+        enlarged.src = image.currentSrc || image.src;
+        caption.textContent = description || '';
+        caption.hidden = !description;
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    }
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      enlarged.removeAttribute('src');
+      trigger?.focus({ preventScroll: true });
+      trigger = undefined;
+    });
+  }
+</script>

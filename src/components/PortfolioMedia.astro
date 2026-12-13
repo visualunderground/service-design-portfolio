@@ -7,4 +7,4 @@ if (!src.startsWith('/assets/') || !existsSync(resolve(process.cwd(), 'public', 
 const url = import.meta.env.BASE_URL.replace(/\/$/, '') + src.split('/').map(encodeURIComponent).join('/');
 const hasCaption = caption || Astro.slots.has('default');
 ---
-<figure><img loading="lazy" src={url} alt={alt ?? caption ?? filename.replace(/\.[^.]+$/, '').replaceAll('-', ' ')} />{hasCaption && <figcaption>{caption}<slot /></figcaption>}</figure>
+<figure data-portfolio-figure><img loading="lazy" src={url} alt={alt ?? caption ?? filename.replace(/\.[^.]+$/, '').replaceAll('-', ' ')} />{hasCaption && <figcaption>{caption}<slot /></figcaption>}</figure>

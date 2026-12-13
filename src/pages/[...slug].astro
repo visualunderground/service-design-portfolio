@@ -2,6 +2,7 @@
 import ProjectGrid from '../components/Projects.astro';
 import PhotoGallery from '../components/Gallery.astro';
 import Figure from '../components/PortfolioMedia.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
 import Link from '../components/Link.astro';
 import Metric from '../components/Metric.astro';
 import Metrics from '../components/Metrics.astro';
@@ -93,6 +94,7 @@ const components = {
       <Content components={components} />
     </main>
   )}
+  {!isHome && <ImageLightbox />}
   <SiteFooter />
   <script>
     const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
