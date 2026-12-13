@@ -34,7 +34,7 @@ const { Content, frontmatter } = Astro.props.page;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isHome = !slug;
 const isPhotoGallery = frontmatter.route === '/behind-the-scenes/';
-const hasArticleHero = slug.startsWith('projects/') || isPhotoGallery;
+const hasArticleHero = slug.startsWith('projects/') || isPhotoGallery || slug === 'about';
 const navigation = [['', 'Work'], ['about', 'About'], ['photos', 'Photos']];
 const navigationLinks = navigation.map(([route, label]) => ({
   label,
