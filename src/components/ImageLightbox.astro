@@ -20,7 +20,7 @@
     let trigger: HTMLButtonElement | undefined;
 
     const images = document.querySelectorAll<HTMLImageElement>(
-      '.editorial [data-portfolio-figure] > img, .gallery [data-gallery-item] > figure > img',
+      '.editorial [data-portfolio-figure] > img, .gallery [data-gallery-item] > figure:not([data-artefact]) > img',
     );
 
     for (const image of images) {
