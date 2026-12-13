@@ -33,7 +33,8 @@ const slug = Astro.params.slug || '';
 const { Content, frontmatter } = Astro.props.page;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isHome = !slug;
-const isCaseStudy = slug.startsWith('projects/');
+const isPhotoGallery = frontmatter.route === '/behind-the-scenes/';
+const hasArticleHero = slug.startsWith('projects/') || isPhotoGallery;
 const navigation = [['', 'Work'], ['about', 'About'], ['photos', 'Photos']];
 const navigationLinks = navigation.map(([route, label]) => ({
   label,
@@ -78,10 +79,10 @@ const components = {
       </nav>
     </details>
   </header>
-  {isCaseStudy ? (
+  {hasArticleHero ? (
     <main id="main" tabindex="-1">
       <CaseStudyHero title={frontmatter.title} subtitle={frontmatter.subtitle} details={frontmatter.projectDetails} />
-      <div class="site-main editorial case-study-body">
+      <div class:list={['site-main editorial case-study-body', { 'photo-gallery-body': isPhotoGallery }]}>
         {frontmatter.cover && frontmatter.showCover !== false && <Figure src={frontmatter.cover} alt="" />}
         <Content components={components} />
       </div>
