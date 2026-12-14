@@ -8,77 +8,55 @@ cover: "/assets/projects/improving-service-security-through-2fa/cover.png"
 showCover: false
 projectDetails:
   organisation: "DVSA (gov.uk)"
-  stakeholders: "DVSA Service Owner and Service Managers"
+  stakeholders: "DVSA Service Owner, Service Managers, MOT testers and help desk staff"
   contributions:
-    - "Led UX design for a critical security upgrade"
-    - "Designed and tested prototypes with end users"
-    - "Co-created inclusive journeys"
-    - "Prioritised functionality for phased delivery"
+    - "Led UX design for the MOT Testing Service's move to two-factor authentication"
+    - "Prototyped journeys and comms with testers before development"
+    - "Set the strategy for improving contact data quality"
+    - "Broke the solution into prioritised backlog items with developers"
+    - "Established the use of registration data and helpdesk feedback to inform rollout decisions"
 ---
+
 
 ## Overview
 
-I was the lead UX Designer for the re-design, development and delivery of a large, business-critical, Government service. The service is used by 150,000 internal users who perform over 40 million transactions a year.
+The MOT Testing Service is how independent garages carry out statutory roadworthiness tests on behalf of the government. Around 150,000 people use it to carry out over 40 million tests a year. I joined as lead UX designer after discovery, to introduce two-factor authentication to the service.
 
-### Challenge
+Signing in until then meant a username and password, which testers regularly wrote down on paper and left beside the desk. A regulatory requirement to improve security across government services prompted the change. The decision to use physical cards rather than an app or SMS had already been made.
+
+Digital authentication platforms were relatively new at the time and had performed less well than cards in testing. DVSA didn't want to take on the ongoing technical support of consumer authentication apps. Cards were also more suited to the working environment. Testing bays were messy and potentially dangerous places to operate a second device.
+
+Garages had commercial interests of their own, DVSA had a regulatory responsibility, and public safety depended on the service. We needed to improve security without interrupting the work of garages or preventing legitimate users from accessing the service.
+
+### Design problem
 
 <Challenge>
 
-To increase system security with minimal disruption to users—by delivering a 2FA solution through agile, user-centred design.
+How could we introduce stronger security across a live national service without disrupting the businesses and people who depended on it?
 
 </Challenge>
 
-This was a highly complex piece of work with challenging design problems and considerations, for example:
+The decision to use physical cards introduced a number of challenges.
 
-- 2FA cards had to be posted to users, however, we didn’t know their addresses as they weren’t migrated from the legacy systems,
-- the cards had to be registered by users as we couldn’t risk posting pre-registered cards,
-- there were a lot of edge and corner cases to consider and design for (forgotten cards, lost cards, faulty cards, incorrect addresses),
-- we had to ensure the solution was inclusive and catered for people who couldn’t operate physical cards (due to physical or motor impairments),
-- as the cost of procuring and administering cards was high, we had to be mindful to protect against duplicate orders and abuse
+- cards had to be posted using contact data of uncertain quality from legacy systems
+- testers had to register their own cards, as we couldn't risk posting pre-registered ones
+- every physical failure mode needed a journey, from lost and faulty cards to forgotten cards and incorrect addresses
+- we needed to maintain access for people unable to operate a physical card
+- cards were expensive to buy and administer, so we had to protect against duplicate orders and abuse
 
----
+## The addresses we couldn't trust
 
-## Approach
+Before distributing the cards, we needed to establish whether the contact details we held were correct. We considered contacting garages directly but quickly discounted it. I proposed using the existing sign-in journey as the simplest and least expensive way to validate the data at scale.
 
-### Understanding the problem
+Testers were shown the contact details we held for them on a page between sign-in and the service. Rather than presenting this as another administrative task, we explained the forthcoming security change and why having the correct details mattered to their continued access to the service.
 
-We needed to add two-factor authentication (2FA) to a large, business-critical Government service used by 150,000 internal users. But this wasn’t just a technical upgrade — we had to make it secure, inclusive, and usable for people working in MOT garages all over the country. And we had to do it fast.
+18% of the 150,000 testers updated their contact details. Using an existing touchpoint meant we could improve the quality of the data before distributing the cards, without a separate exercise to contact every garage.
 
-What made this even harder was that we didn’t have all user’s postal addresses. Cards couldn’t be pre-registered. And we had to plan for all the edge cases: lost, broken, or forgotten cards; incorrect addresses; physical or motor impairments. The stakes were high — and so were the costs of doing it wrong.
+## Journeys around a physical object
 
-### Designing through constraints
+Once cards had been distributed, signing in triggered the registration flow. Testers could dismiss it, giving them some control over when to register their cards.
 
-I brought together researchers, designers, content specialists, analysts, and technical leads to co-create the solution. It was truly collaborative: from testing paper and code prototypes to drafting the letters that would be sent alongside cards.
-
-A big part of the challenge was guiding users to update their own personal details without making it feel like admin. We did this by reframing the value — showing them that securing their account was in their own interest. This helped us cleanse the user data and reduce delivery failures.
-
-<Figure src="/assets/projects/improving-service-security-through-2fa/research-and-design.png"/>
-
-### Prioritising the right things
-
-Together with product owners and business analysts, we broke the complexity down into manageable parts. We prioritised features that offered the most business value and delayed edge cases — tracking them instead with analytics to see if they warranted future iteration. This focus helped us deliver faster without cutting corners.
-
-### Helping users adapt
-
-We didn’t stop at the UI. We created blog posts, letters, and videos to guide users through the change — recognising that even a small security step can feel like a big shift when it affects daily workflows.
-
-### Outcome-focused iteration
-
-As we rolled out the cards in stages, we closely monitored support metrics and user feedback. This let us adjust the experience in near real-time and build confidence in the change. By the end of the rollout, 150,000 users had successfully adopted the new system — with minimal disruption and a stronger foundation for service security.
-
----
-
-## Outcome
-
-<Metrics>
-  <Metric value="100%" description="of 150,000 users onboarded" />
-  <Metric value="18%" description="improvement in address accuracy" />
-  <Metric value="2 min" description="average time to set up 2FA" />
-</Metrics>
-
-Once the features were deployed, we began distributing the cards to garages through a staggered roll-out plan to mitigate the potential impact on support channels. After each shipment, we closely monitored key metrics across all touchpoints and iterated the solution based on feedback and data.
-
-By the end of the roll-out, we had successfully moved DVSA’s 150,000 internal users onto the new authentication system and given them the ability to administer their own cards.
+We also needed to design for what happened when things went wrong. A lost, forgotten or faulty card could prevent someone from doing their job. The journeys needed to work for people whose day-to-day work was largely physical rather than digital.
 
 <Figure src="/assets/projects/improving-service-security-through-2fa/screen-flow.png" lightbox>
 
@@ -86,10 +64,44 @@ The screen-flow used to communicate layouts, communication channels, content out
 
 </Figure>
 
----
+I built prototypes of the digital journeys and the letters that would arrive alongside the cards, then tested them with testers before development. Researchers, content specialists, analysts and technical leads all shaped the solution, from testing paper and code prototypes to drafting the letters.
 
-## Key learnings
+Together with product owners and business analysts, we broke the complexity down and prioritised the functionality that mattered most. We used analytics to monitor the edge cases we'd deferred and assess whether they warranted a second iteration.
 
-This was a reminder that inclusive design isn’t something you layer on at the end—it has to shape your thinking from the start. Designing for people who couldn’t physically use the 2FA cards forced us to look beyond the “happy path” and consider a wide range of human limitations, not just technical ones.
+The digital journeys were only one part of the change. Blog posts, letters and videos helped prepare testers for the introduction of 2FA and guide them through it.
 
-And finally, I learned that physical security measures deserve just as much design attention as digital ones. Getting the details right—how the cards were distributed, how they were registered, what the accompanying letters said—made all the difference in helping people adopt the new system with confidence.
+## The people the cards didn't suit
+
+Deep into design and development, a BA asked me a question. "So, can disabled people use it?"
+
+Everything on screen met WCAG AA, but the bluntness of the question made me realise the screens weren't the problem. The card was. A physical token can exclude people who can't operate it, regardless of how accessible the digital journey is.
+
+I proposed allowing the helpdesk to temporarily disable 2FA on individual accounts. There was resistance because of the security implications, but the alternative was to prevent some testers from accessing the service. The Head of MOT Policy and the MOT Service Manager at DVSA accepted the security risk, and exemptions were limited to one month.
+
+Given the physical requirements of a tester's job, the programme treated this primarily as a way to accommodate temporary impairments, such as those resulting from an accident. It was an operational workaround rather than a fully accessible authentication journey. An alternative authentication method was intended, but I left the programme before a more permanent solution was in place.
+
+## Rolling out to 150,000 testers
+
+DVSA decided to roll the cards out in cohorts, starting with garages already involved in shaping our roadmap and testing beta releases.
+
+I established an approach to monitoring registrations and subsequent use, alongside feedback from the helpdesk. This gave us evidence to inform go/no-go decisions before extending the rollout to the next cohort. DVSA contacted garages where testers hadn't completed registration.
+
+Once the technology had been proven, we continued the rollout cohort by cohort without interrupting the service.
+
+## Outcomes
+
+By the end of the rollout, all testers required to use 2FA had adopted it and testers were able to administer their own cards. The service remained available throughout the change.
+
+<Metrics>
+  <Metric value="0" description="unplanned downtime during the rollout" />
+  <Metric value="18%" description="of the 150,000 testers updated their contact details" />
+  <Metric value="2 min" description="average time from starting registration to signing in with 2FA" />
+</Metrics>
+
+## Key takeaways
+
+An accessible interface doesn't necessarily make an accessible service. We had met the accessibility requirements on screen, but identified the barrier created by the physical card late in the design process. Accessibility needs to be considered across the whole journey, including the objects people interact with.
+
+Operational readiness is a design problem. The quality of the contact data was as important to the success of the rollout as the registration journey itself. Using an existing service touchpoint to address that problem was a simple way to prepare the service for change.
+
+The rollout is part of the service design, not just the implementation of it. The letters, postal distribution, digital journeys, helpdesk and monitoring all played a part in introducing stronger security without interrupting a live national service.
