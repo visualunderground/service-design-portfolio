@@ -4,13 +4,18 @@ Write as though you’re talking another practitioner through a project. Give th
 
 When editing an existing article, start with the published version. Keep its central argument and the author’s voice. If a passage already does its job, leave it alone.
 
-## Three reference articles
+Before rewriting, read the existing article and inspect its supporting artefacts. Identify where the author’s reasoning, decisions or contribution are missing. Ask focused questions to establish the story and evidence before drafting. Explore recollections with the author rather than filling gaps on their behalf.
+
+Don’t tell the reader you’re a good designer. Give them enough insight into your thinking to reach that conclusion themselves.
+
+## Four reference articles
 
 | Read this for | What to look for |
 | --- | --- |
 | [Hargreaves Lansdown — writing and storytelling](content/projects/longitudinal-studies-on-lean-timeframes.mdx) | The gap between an expected wait of a few days and an average of 50 days gives the research a purpose. The reader can follow the reasoning behind working backwards from completed transfers. |
 | [DVSA — design judgement](content/projects/improving-service-security-through-2fa.mdx) | A colleague’s question exposes a barrier the team missed. The account explains the compromise, who accepted the risk and what remained unresolved. |
 | [NHS Digital — organisational influence and capability](content/projects/helping-teams-adopt-service-design.mdx) | The Apps Library and GP booking examples make it clear why teams needed support. Mapping services, writing the playbook and developing the Health Check each served that wider aim. |
+| [DVSA — diagnosis and critical reflection](content/projects/improving-dvsas-sign-in-experience.mdx) | Failed self-service prompts an investigation into how security questions are set and answered. The designer develops hypotheses, proposes preventative changes and reflects on what a reduction in calls actually tells us. |
 
 ## Shape the story
 
@@ -33,6 +38,8 @@ Use conversational British English. Prefer familiar verbs and natural contractio
 
 That sentence tells us who did the work, how broad the comparison was and why it mattered. Keep details that help the reader understand a choice. Cut repeated explanations and lists of activities that obscure it.
 
+Replace claims about the quality or effectiveness of the work with examples that allow the reader to make that judgement themselves. Explain what was prioritised and why, rather than describing the process as ‘focused and efficient’.
+
 Use **I** for your own observations, proposals and decisions. Use **we** for shared work. Name the team or decision-maker when someone else had authority or carried the work forward. At DVSA, the choice of physical cards predated the designer’s involvement. That constraint helps the reader understand the decisions that followed.
 
 ## Give figures a purpose
@@ -41,10 +48,16 @@ Introduce the question a figure helps answer. Use a short sentence-case caption 
 
 ## Match the claim to the evidence
 
+Distinguish what was observed from what the designer thought might explain it. A plausible explanation identified through heuristic evaluation is not the same as an observed user behaviour. Proposed designs and revised wireflows do not establish what was eventually delivered.
+
 - **Delivered work.** Publishing a playbook establishes that teams could access it. Evidence of adoption would need to show how they used it.
 - **Observed change.** A Health Check discussion helped one team recognise a gap in its understanding of GP practices. Keep the claim specific to that team.
 - **Measured results.** Give the measure, population and timeframe where known. Attribute the Transfers figures to the wider programme. Avoid crediting one design change with the entire result.
 - **Expected benefits.** Say what the team hoped would happen when follow-up evidence is unavailable.
+
+Consider whether a measure demonstrates an improvement for users or the organisation. These may be aligned, but don’t assume they are. Fewer support calls do not necessarily mean fewer people need support.
+
+Use headline metrics to communicate impact. Service population and transaction volumes usually establish the scale of the work rather than its success. Where appropriate, contextualise results against the original target.
 
 Keep reflections personal. Check first-person claims with the author, especially statements of regret, lessons learnt or intentions for future work.
 
