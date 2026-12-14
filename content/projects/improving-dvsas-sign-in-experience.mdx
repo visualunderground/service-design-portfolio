@@ -1,8 +1,8 @@
 ---
-title: "Improving DVSA's sign in experience"
+title: "Improving DVSA's sign-in experience"
 route: "/projects/improving-dvsas-sign-in-experience/"
 order: 7
-subtitle: "We knew the service had a problem, but where?"
+subtitle: "Looking beyond the sign-in screen to understand why people called"
 tags: ["UX DESIGN"]
 cover: "/assets/projects/improving-dvsas-sign-in-experience/cover.png"
 showCover: false
@@ -11,93 +11,99 @@ projectDetails:
   stakeholders: "DVSA Service Owner and Service Managers"
   contributions:
     - "Led UX design"
-    - "Facilitated root cause analysis workshops"
-    - "Mapped user journeys and screen flows"
-    - "Performed heuristic evaluations"
-    - "Prioritised functionality for phased delivery"
+    - "Investigated sign-in and recovery problems"
+    - "Redesigned authentication journeys"
+    - "Negotiated changes to security controls"
+    - "Prioritised and monitored improvements"
 ---
 
 ## Overview
 
-As the lead UX Designer, I was responsible for the redesign and delivery of a large, business-critical Government service used by 150,000 internal users, performing over 40 million transactions annually.
+Around 150,000 people use DVSA's MOT Testing Service. For MOT testers, signing in is a necessary part of getting on with their job.
 
-### Challenge
+DVSA was receiving a high volume of calls categorised as password problems, but we didn't yet know why people were struggling. I led the UX design work to improve the experience. We were given a target of reducing those calls by 25%.
+
+### Design problem
 
 <Challenge>
 
-To reduce password-related service desk calls by improving the clarity and usability of DVSA’s sign-in flows.
+What was preventing people from accessing the service, and how could we help them resolve those difficulties themselves?
 
 </Challenge>
 
-The sign-in process was responsible for a high volume of calls to the service desk, signalling confusion and friction in a critical daily task for 150,000 users. Although these issues were often logged under “password problems,” early investigation revealed that confusion extended across multiple parts of the authentication journey.
-
-Addressing the root cause meant untangling a complex mix of UI patterns, terminology, and user expectations.
-
-**Goal:** 25% reduction in password-related service desk calls
-
 ---
 
-## Approach
+## Looking beyond the call data
 
-### Investigating the problem
+A service desk call could only be assigned one category. Knowing that someone had called about a password didn't tell us where things had gone wrong. I wanted to understand what people had already tried before they picked up the phone.
 
-We began by validating the categorisation of service desk calls, recognising that call handlers' discretion might lead to inconsistencies. To gain firsthand insight, we scheduled research visits to the service desk to listen to calls and understand user frustrations directly.
+We spent time listening to calls at the service desk. People were already trying to reset their passwords themselves, but were getting stuck and having to call for help.
 
-<Figure src="/assets/projects/improving-dvsas-sign-in-experience/sign-in-artefact-1.png"/>
+<Figure src="/assets/projects/improving-dvsas-sign-in-experience/sign-in-artefact-1.png">
 
-### Root cause analysis
+The apparent problem: a single password field.
 
-Given the tight timeline, I facilitated a "5 Whys" workshop to delve into potential causes of sign-in issues. This collaborative session expanded our focus beyond passwords, identifying nine user journeys across approximately 60 screens and three communication channels that required investigation.
+</Figure>
 
-### Mapping user journeys
+I ran a 5 Whys workshop to explore what might be causing these problems. We identified nine journeys, covering around 60 screens and three communication channels, that we needed to investigate.
 
-I mapped all experience flows related to setting and answering security questions or passwords. This visualisation helped me understand the current state and identify potential areas of ambiguity or inconsistency that could confuse users.
+I mapped the journeys for setting and answering security questions and managing passwords, then added data from Google Analytics to the maps. This helped us see where people were dropping out of the journeys, including where they were being asked to answer their security questions.
 
-<Figure src="/assets/projects/improving-dvsas-sign-in-experience/sign-in-artefact-2.png"/>
+<Figure src="/assets/projects/improving-dvsas-sign-in-experience/sign-in-artefact-2.png">
 
-### Quantitative and qualitative research
+The wider problem: nine journeys spanning around 60 screens and three communication channels.
 
-We analysed Google Analytics data to assess user behavior across the identified flows, identifying high-traffic areas with low conversion rates. Concurrently, we synthesised qualitative insights from service desk interactions, validating our quantitative findings and highlighting specific problem areas.
+</Figure>
 
-### Heuristic evaluation
+We knew people were struggling to answer their security questions, but we didn't know why. Had they forgotten their answers, made a mistake when setting them, or was there a problem with the technology?
 
-Due to time constraints, we couldn't conduct additional usability studies. Instead, another interaction designer and I performed heuristic evaluations using Nielsen's 10 principles. We independently reviewed the flows, compared analyses, and documented 32 opportunities for improvement across six themes:
+## Preventing problems at account setup
 
-1. Clarifying security questions
-2. Preventing accidental input
-3. Facilitating error recovery
-4. Eliminating dead ends
-5. Reducing cognitive load
-6. Providing clear task confirmations
+We didn't have time for further usability testing, so another interaction designer and I reviewed the journeys independently and compared our findings. Between us, we identified 32 opportunities for improvement.
 
-### Prioritising and implementing solutions
-
-I translated the 32 recommendations into user stories, each with associated metrics to test our hypotheses. Collaborating with the development team, we refined and prioritised these stories based on research evidence, development effort, and potential synergies, ensuring a focused and efficient implementation process.
+I paid particular attention to how people set their security questions. The service selected a question by default, so people could enter an answer without considering whether another question would be easier to remember. The two questions appeared on consecutive, very similar screens. I could see how someone might think the first page had reloaded and enter the same answer again.
 
 <Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-as-is.png" alt="Original password wireflows" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-1.pdf", label: "View original password wireflows (PDF)" }} />
 
+I proposed removing the default selections, explaining why the questions mattered and putting both questions on the same screen. I also wanted people to be able to check the answers they'd entered before confirming them, without exposing them to anyone looking over their shoulder.
+
+I thought a little more effort when setting the questions was worthwhile if it meant people could get back into the service without needing help later.
+
+## Making it easier to recover access
+
+The service desk number appeared throughout the self-service journeys, sometimes at points where the service desk couldn't resolve the problem. I wondered how often we were prompting people to call when they could still resolve the problem online. I proposed revealing the number progressively rather than displaying it throughout the journey.
+
+I also questioned how quickly we locked people out of their accounts. I proposed increasing the number of permitted password attempts from five to ten. Information Security opposed the change, so I took the decision to the DVSA Service Owner, who agreed to accept the additional security risk.
+
+## Deciding what to change first
+
+I worked with a business analyst to turn the 32 recommendations into user stories, with measures to test our hypotheses.
+
+We prioritised how people set their security questions. If our hypotheses were right, preventing mistakes here would help people recover access later. Many of the same changes were needed when creating an account and updating security questions, so we worked with the engineers to deliver them together.
+
+As the changes went live, we continued to monitor how many people completed the digital journeys and how many calls we received.
+
 <Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-stories.png" alt="Annotated password user stories" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-2.pdf", label: "View annotated password user stories (PDF)" }} />
 
+<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-to-be.png" alt="Proposed revised password wireflows" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-3.pdf", label: "View revised password wireflows (PDF)" }} />
+
 ---
 
-## Outcome
+## Outcomes
 
 <Metrics>
-  <Metric value="53%" description="fewer password-related support calls" />
-  <Metric value="150,000" description="users on the new sign-in service" />
-  <Metric value="40m" description="service transactions sustained annually" />
+  <Metric value="53%" description="fewer password-related support calls by the end of development" />
+  <Metric value="212%" description="of the original target achieved" />
 </Metrics>
 
-We achieved the business objective of a 25% reduction in password related service desk calls in three development sprints. Rather than abandoning development on reaching its goal, the organisation choose to complete the backlog of work in order to realise additional operational savings. By the end of the development, password-related calls to the service desk were reduced by over 50%.
-
-<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-to-be.png" alt="Revised password wireflows" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-3.pdf", label: "View revised password wireflows (PDF)" }} />
+We met our target of reducing password-related calls by 25% within three development sprints. The analysis and design work was already done, the engineers were familiar with the remaining changes and there was relatively little development work left. DVSA's product management team decided to complete the backlog.
 
 ---
 
-## Key learnings
+## Key takeaways
 
-This work reinforced how valuable it is to challenge assumptions informed by metrics. What looked like “password issues” on the surface turned out to be a much broader usability problem — one that spanned journeys, channels, and mental models. It reminded me that categorised data only tells part of the story, and listening directly to users (and those supporting them) reveals so much more nuance.
+I often joke that a call is a failure of digital. In a service like this, having to call for help when you're trying to get on with your job is a poor outcome, however good the person on the other end of the phone is.
 
-I also saw the power of visualising complexity. Mapping user journeys, even when rough or incomplete, helped others see the problem more clearly — and gave our team confidence to take action.
+Over the years, I've learnt to question briefs that treat improving the user experience and reducing the cost to serve as the same thing. Reducing calls and reducing the need to call are two different problems. Even my decision to make the service desk number less prominent could have reduced calls without helping people regain access.
 
-Finally, it showed me that you don’t always need more research — just smarter analysis. By combining analytics, journey mapping, call listening, and heuristic evaluation, we were able to diagnose and act quickly, without sacrificing insight.
+We monitored how many people completed the digital journeys, but our target was based on calls. If I were doing this work today, I'd make successful recovery of access the primary measure of success and use call volumes alongside it.
