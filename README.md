@@ -4,6 +4,8 @@ Astro publishes the MDX portfolio to GitHub Pages. Use Node 22.19 or later in th
 
 ## Author a case study
 
+See the [case study editorial guide](EDITORIAL.md) for structure, voice, examples and a pre-publication checklist.
+
 Add a file under `content/projects/` and use an existing case study as the frontmatter example. Set a unique `route` and numeric `order`, a title, and relevant tags. The project grid uses that order. Set a subtitle and cover when available. Use `showCover: false` to keep a project thumbnail while omitting the body cover. For project details, supply organisation, stakeholders and a list of contributions together, or omit the block. The route supplies the page heading. Start article sections at `##`.
 
 Keep ordinary text, lists, quotations and headings in Markdown. Use `Challenge` for the design problem, and `Metrics` containing `Metric` for quantified outcomes. For example:
