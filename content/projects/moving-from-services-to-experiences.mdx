@@ -2,7 +2,7 @@
 title: "Moving from services to experiences"
 route: "/projects/moving-from-services-to-experiences/"
 order: 5
-subtitle: "Prototyping a personalised and contextualised NHS.UK"
+subtitle: "Prototyping to provoke organisational change"
 tags: ["SERVICE DESIGN"]
 cover: "/assets/projects/moving-from-services-to-experiences/cover.png"
 showCover: false
@@ -10,121 +10,106 @@ projectDetails:
   organisation: "NHS Digital"
   stakeholders: "NHS.uk Programme Director, Heads of Design (Kainos and NHS Digital)"
   contributions:
-    - "Challenged the project brief"
     - "Co-created cross-service journeys"
-    - "Designed a personalised Service Finder"
+    - "Explored contextual service delivery"
+    - "Designed and prototyped the Service Finder"
 ---
 
 ## Overview
 
-As part of a small multidisciplinary team at NHS Digital, I contributed to an exploratory initiative to prototype a more personalised and contextual NHS.uk experience. Commissioned by the Head of Design, the goal was to create a high-fidelity prototype that could provoke reaction and shape the direction of the NHS’s digital strategy.
+NHS Digital was transforming NHS Choices from a website primarily used to find health information into a more connected digital healthcare experience.
 
-### Challenge
+The NHS.uk Programme Director was concerned that although teams were designing individual services around user needs, those services didn't necessarily meet people's changing needs as they managed a health condition.
+
+As a small multidisciplinary consultancy team, we were given six weeks to prototype a more connected NHS.uk experience. The prototype was intended to provoke discussion amongst senior leaders about the future direction of the service.
+
+### Design problem
 
 <Challenge>
 
-To provoke strategic conversations about personalisation and user context by prototyping a joined-up NHS.uk experience.
+How could NHS.uk better respond to people's changing healthcare needs as they move between services?
 
 </Challenge>
 
-NHS leadership knew teams were working in silos, developing isolated services that didn’t reflect the holistic needs of users. This prototype aimed to challenge that — to help stakeholders see what a more joined-up, location-aware experience might look like across multiple services and touchpoints.
-
 ---
 
-## Approach
+## Challenging my understanding of prototyping
 
-### Investigating the brief
+I was initially sceptical about being asked to create a prototype in six weeks without first conducting discovery research. I challenged the brief, which led to one of the most enlightening conversations of my career with the Head of Design.
 
-At first, I was surprised — even sceptical — about being asked to build a prototype in six weeks with no domain knowledge or direct user insight. So I challenged the Head of Design which led to one of the most enlightening conversations of my career. 
+He explained that we weren't developing a solution to evaluate with users. We were creating a prototype to provoke a response from senior leaders.
 
-He explained that this wasn’t a prototype for testing usability — it was a **prototype to provoke**. Drawing on Houde and Hill’s framework and Ruecker’s prototype taxonomy, he clarified that our job was to help stakeholders see what was possible and respond to it.
+Until then, I'd predominantly thought of prototyping as an evaluative activity. I'd explored technical feasibility through proofs of concept and used visual communication to provoke reactions, but I'd never considered these activities as different forms of prototyping.
 
-### Co-creating the journey
+The conversation prompted me to explore Houde and Hill's work on the purpose of prototypes and Stan Ruecker's taxonomy of prototyping. It challenged my understanding of what a prototype could achieve and, in turn, how I approached the brief.
 
-We began by co-creating a realistic, end-to-end journey that crossed multiple NHS services. Using established design principles, we aligned around a user-centred narrative that highlighted key goals and tasks. This formed the backbone of the experience.
+## Envisioning a connected experience
 
-We shared this narrative with senior stakeholders and iterated quickly based on their feedback. Once we had their buy-in on the journey structure, we moved into flow-level design — mapping out what each part of the experience would require and how it would unfold.
+As a team, we mapped an end-to-end healthcare journey, identifying where different NHS services could help meet people's needs. We considered the technologies and integrations that would enable the experience before dividing responsibility for prototyping different parts of the journey.
 
-### Scoping the technology
+<Figure src="/assets/projects/moving-from-services-to-experiences/workshop-wall.png" alt="Workshop wall with journey stages, interface sketches and supporting technical considerations">
 
-To keep the prototype grounded in reality, we mapped potential technology enablers — what systems or integrations would need to exist for the experience to work. This gave us a high-level service blueprint that connected the interface to the wider organisational capability.
-
-<Figure src="/assets/projects/moving-from-services-to-experiences/workshop-wall.png">
-
-Behind the scenes photo: Right-hand wall documents principles, customer journey, sketches, concepts and technical enablers
+Mapping the healthcare journey, interface concepts and technical enablers
 
 </Figure>
 
-### Designing the Service Finder
+At the time, NHS Digital was drawing heavily on GOV.UK design patterns but had yet to establish a design system of its own. Although many of those patterns were appropriate, the NHS had its own established brand and identity.
 
-It was my responsibility to deliver a key interaction: helping users find relevant services based on where they are and what they might need. This wasn't just a visual redesign — it was about reframing the experience around user context and intent.
+Given the purpose of the prototype, we chose not to constrain ourselves to the existing visual language or implementation. We wanted to show what NHS.uk could become, knowing that any subsequent development would require further research and refinement.
 
-I started by prototyping a location-aware landing experience that could dynamically display nearby services, tailored based on the user’s status (e.g. logged in or not), preferences, and usage history. This included contextual prompts like “Find services near me,” supported by clear entry points to local GPs, pharmacies, and clinics.
+In designing my part of the experience, I drew on a combination of GOV.UK patterns, existing NHS brand assets and Google's Material Design.
+
+## Bringing services to people
+
+I was responsible for designing the Service Finder, exploring how people could access relevant NHS services without having to interrupt what they were doing to find them.
+
+For example, someone reading about indigestion might benefit from speaking to a pharmacist. Rather than directing them to a separate service, I explored how we could surface details of their nearest open pharmacy within the condition page itself, including contact information, opening times and directions.
+
+I developed the concept as a set of contextual components that could be used across NHS.uk, adapting to where someone was in their journey, their location and their previous use of the service.
 
 <Columns>
 
 <Column>
 
-<Figure src="/assets/projects/moving-from-services-to-experiences/prototype-1.png" lightbox />
+<Figure src="/assets/projects/moving-from-services-to-experiences/prototype-1.png" alt="Service Finder concept illustrating contextual service delivery" lightbox />
 
 </Column>
 
 <Column>
 
-<Figure src="/assets/projects/moving-from-services-to-experiences/prototype-2.png" lightbox />
+<Figure src="/assets/projects/moving-from-services-to-experiences/prototype-2.png" alt="Service Finder concept illustrating relevant local NHS services" lightbox />
 
 </Column>
 
 </Columns>
 
-To convey a sense of trust and value, I designed personalised cards that surfaced relevant services alongside practical guidance — things like travel information, eligibility reminders, and suggested next steps. These elements helped show what account-based personalisation could unlock in a real-world setting.
+I developed detailed mobile wireflows to explore how the experience would work, including how people could share or manually enter their location, filter services by opening times and facilities, and move between map and list views.
 
-The interface was fully responsive and designed to scale — visually consistent across mobile and desktop. To ground the work in reality, we used real NHS service data wherever possible and shaped the experience around user needs identified in previous NHS research.
+<Figure src="/assets/projects/moving-from-services-to-experiences/prototype-3.png" alt="Mobile Service Finder wireflows" lightbox>
 
-<Columns>
-
-<Column>
-
-<Figure src="/assets/projects/moving-from-services-to-experiences/prototype-3.png" lightbox />
-
-</Column>
-
-<Column>
-
-<Figure src="/assets/projects/moving-from-services-to-experiences/scroll-animation.gif" lightbox>
-
-Animation created in Flinto used to show scroll behaviour
+Mobile wireflows exploring location, filtering and service selection
 
 </Figure>
 
-</Column>
+---
 
-</Columns>
+## Outcomes
 
-This piece of the prototype played a key role in communicating the potential of contextual design — not as an abstract principle, but as something stakeholders could see, click, and understand.
+The prototype gave the NHS.uk Programme Director a tangible representation of his ambition for a more connected healthcare experience, helping him make the case for greater investment in service design.
 
-### Staying aligned
+NHS Digital subsequently invested in developing its service design capability, establishing its own design system and providing designers with a code-based prototyping platform.
 
-Even though we were working in smaller streams, we met twice weekly to critique work and maintain cohesion. These sessions were invaluable — they helped us challenge each other’s thinking, avoid duplication, and keep the vision consistent across the prototype.
+Our consultancy team went on to help NHS Digital [build its service design capability](/service-design-portfolio/projects/helping-teams-adopt-service-design/), and I later led the development of the NHS Prototyping Kit.
 
 ---
 
-## Outcome
+## Key takeaways
 
-The prototype achieved what it was designed to do: provoke reflection and open up strategic conversations. It helped stakeholders see — perhaps for the first time — that while NHS teams were designing services, they weren’t designing experiences.
+Before this project, my understanding of prototyping was largely shaped by the methods I used rather than what I wanted to achieve.
 
-The work didn’t just showcase a personalised interface — it exposed the fragmentation across NHS services and highlighted the value of a joined-up, user-centred approach. As a result, leadership began to reframe their thinking, moving away from isolated service delivery and toward holistic experience design.
+I now start by asking two questions:
 
-While I wasn’t at NHS to see direct influence on the website, the prototype helped create the conditions for deeper change. It led to the commissioning of further work — including the initiative covered in my <i>Service Design Adoption</i> case study — where we were embedded into service teams to facilitate mapping, alignment, and a more systemic design approach.
+- What is the purpose of the prototype?
+- How should I prototype to fulfil that purpose?
 
-In that sense, the outcome was bigger than the prototype itself: it helped shift the narrative.
-
----
-
-## Key learnings
-
-This project taught me that not all prototypes are meant to be tested. Some are made to start conversations — and that’s just as valuable. By embracing the idea of prototyping to provoke, we helped senior leaders see beyond the silos and start to imagine what a connected, user-focused NHS.uk might look like.
-
-I also learned how critical it is to make invisible problems visible. By showing what a joined-up experience could look like — grounded in real user context — we helped leadership see the disconnect in their current approach. That shift in perspective laid the groundwork for deeper organisational change.
-
-Finally, I saw the value of working quickly and collectively with clear framing. Having established design principles, co-created journeys, and regular critique gave structure to ambiguity and allowed us to deliver something credible in just six weeks — a pace that wouldn’t have been possible without trust, alignment, and shared intent.
+This has stayed with me throughout my career. Establishing the purpose first helps me determine not only the appropriate method and level of fidelity, but also which constraints matter and which can be set aside.
