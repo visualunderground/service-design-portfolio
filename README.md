@@ -45,7 +45,7 @@ Figma colour roles use slashes. CSS custom properties use the equivalent hyphena
 
 | Author or reader sees | Implementation |
 |---|---|
-| Project grid, cards and badges | `ProjectGrid` maps to Projects.astro |
+| Project grid and cards | `ProjectGrid` maps to Projects.astro |
 | Design problem and quotation | `Challenge` maps to DesignProblem.astro. Markdown quotations render as blockquotes. |
 | Quantified outcomes | Metrics.astro and Metric.astro |
 | Figure, lightbox, View link and video | PortfolioMedia.astro, ImageLightbox.astro, Attachment.astro and Video.astro |

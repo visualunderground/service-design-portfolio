@@ -6,14 +6,12 @@ const projects = Object.values(import.meta.glob('../../content/projects/*.mdx', 
   .sort((a, b) => a.order - b.order);
 ---
 <div class="project-grid">
-  {projects.map(({title, route, cover, tags = []}) => (
+  {projects.map(({title, subtitle, route, cover}) => (
     <Link class="project-card" href={route}>
       <div class="project-thumbnail" aria-hidden="true">{cover && <Figure src={cover} alt="" />}</div>
       <div class="project-card-content">
         <strong>{title}</strong>
-        <div class="project-tags">
-          {tags.map((tag: string) => <span data-category={tag}>{tag}</span>)}
-        </div>
+        {subtitle && <p class="project-card-subtitle">{subtitle}</p>}
       </div>
     </Link>
   ))}
