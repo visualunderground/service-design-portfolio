@@ -5,8 +5,9 @@ from urllib.parse import urlsplit, unquote, urljoin
 import hashlib
 
 root = Path("dist")
-base = "/service-design-portfolio/"
-origin = "https://visualunderground.github.io"
+base = "/"
+origin = "https://tomcarrington.design"
+site_host = urlsplit(origin).hostname
 pages = sorted(root.rglob("*.html"))
 errors = []
 targets = set()
@@ -38,7 +39,10 @@ for page, parser in parsed.items():
         if url.scheme not in ("http", "https"):
             continue
         host = url.hostname or ""
-        if host != "visualunderground.github.io":
+        if host == "visualunderground.github.io":
+            errors.append(f"Legacy site URL: {relative}: {ref}")
+            continue
+        if host != site_host:
             if tag in ("img", "source") or url.path.lower().endswith(".pdf"):
                 errors.append(f"Non-local media: {relative}: {ref}")
             external.add(host)
