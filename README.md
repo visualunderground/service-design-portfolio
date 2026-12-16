@@ -35,6 +35,19 @@ Place local images and documents under `public/assets/`, grouped by project. In 
 />
 ```
 
+In editorial MDX, set `placement` on `Figure` to control its width. The default is `prose`. Placement works independently of `lightbox` and `artefact`, and images keep their original proportions.
+
+| Placement | Layout |
+|---|---|
+| `inset` | Centred, up to 480px. |
+| `prose` | Aligned to the editorial measure, up to 760px on compact layouts or 800px on desktop. |
+| `wide` | Aligned to the outer container, up to 1080px. |
+| `bleed` | Full viewport width, with the caption kept within the editorial measure and page gutters. Use on a standalone figure. |
+
+For a side-by-side comparison, use the existing `Columns` and put one `Figure` in each `Column`. The pair uses the outer container width with two equal, top-aligned columns and a 24px gap. It stacks below 640px. Leave each figure at the default placement and give it its own caption and `lightbox` setting.
+
+Run `npm run dev` and open `/editorial-media-preview/` to review the placements and figure pair with existing portfolio imagery. The route is available in the development server.
+
 The Photos gallery retains its lightbox. Its entries live in `content/behind-the-scenes/` and use caption and order frontmatter. Both `/photos/` and `/behind-the-scenes/` render the gallery. The résumé is intentionally unpublished. The route allowlist is in `src/pages/[...slug].astro`.
 
 ## Design system

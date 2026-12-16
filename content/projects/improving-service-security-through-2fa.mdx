@@ -23,7 +23,7 @@ Around 150,000 people use the MOT Testing Service to carry out over 40 million t
 
 A new security requirement for government services prompted DVSA to introduce two-factor authentication (2FA). I joined as lead UX designer after discovery, by which point DVSA had already chosen physical cards over an app or SMS.
 
-<Figure src="/assets/projects/improving-service-security-through-2fa/2fa-card.png">
+<Figure src="/assets/projects/improving-service-security-through-2fa/2fa-card.png" placement="inset">
 
 The card MOT testers used to sign in
 
@@ -49,6 +49,8 @@ The decision to use physical cards introduced a number of challenges.
 - we needed to maintain access for people unable to operate a physical card
 - cards were expensive to buy and administer, so we had to protect against duplicate orders and abuse
 
+---
+
 ## The addresses we couldn't trust
 
 Before we posted the cards, we needed to know we had the right addresses. We considered contacting each garage directly. I thought it would be simpler and cheaper to ask testers to check their own details when they signed in.
@@ -57,13 +59,15 @@ Just after sign-in, we showed testers the contact details we held for them. We e
 
 18% of the 150,000 testers updated their contact details before we sent out the cards.
 
+---
+
 ## Journeys around a physical object
 
 Once cards had been distributed, signing in triggered the registration flow. Testers could dismiss it, giving them some control over when to register their cards.
 
 We also needed to design for what happened when things went wrong. A lost, forgotten or faulty card could prevent someone from doing their job. The journeys needed to work for people whose day-to-day work was largely physical rather than digital.
 
-<Figure src="/assets/projects/improving-service-security-through-2fa/screen-flow.png" lightbox>
+<Figure src="/assets/projects/improving-service-security-through-2fa/screen-flow.png"  placement="wide">
 
 How the screens, messages and decisions fit together in the card journey
 
@@ -75,6 +79,8 @@ Together with product owners and business analysts, we broke the complexity down
 
 The digital journeys were only one part of the change. Blog posts, letters and videos helped prepare testers for the introduction of 2FA and guide them through it.
 
+---
+
 ## The people the cards didn't suit
 
 Deep into design and development, a BA asked me a question. "So, can disabled people use it?"
@@ -85,6 +91,8 @@ I proposed allowing the helpdesk to temporarily disable 2FA on individual accoun
 
 Given the physical requirements of a tester's job, the programme treated this primarily as a way to accommodate temporary impairments, such as those resulting from an accident. It was an operational workaround rather than a fully accessible authentication journey. An alternative authentication method was intended, but I left the programme before a more permanent solution was in place.
 
+---
+
 ## Rolling out to 150,000 testers
 
 DVSA decided to roll the cards out in cohorts, starting with garages already involved in shaping our roadmap and testing beta releases.
@@ -92,6 +100,8 @@ DVSA decided to roll the cards out in cohorts, starting with garages already inv
 I established an approach to monitoring registrations and subsequent use, alongside feedback from the helpdesk. This gave us evidence to inform go/no-go decisions before extending the rollout to the next cohort. DVSA contacted garages where testers hadn't completed registration.
 
 Once the technology had been proven, we continued the rollout cohort by cohort without interrupting the service.
+
+---
 
 ## Outcomes
 
@@ -103,9 +113,11 @@ By the end of the rollout, all testers required to use 2FA had adopted it and te
   <Metric value="2 min" description="average time from starting registration to signing in with 2FA" />
 </Metrics>
 
-## Key takeaways
+### Reflection
 
-I wish I’d asked much earlier who might struggle to use the card. We’d checked the screens against accessibility standards, but it took a colleague’s question to make me think about the card itself. Next time, I’d test both together from the start.
+I wish I’d asked much earlier who might struggle to use the card. We’d checked the screens against accessibility standards, but it took a colleague’s question to make me think about the card itself. 
+
+Next time, I’d test both together from the start.
 
 I’d use the sign-in page to check contact details again. An out-of-date address could stop a tester from ever reaching the registration screen. Asking people to check their details while they were already signed in gave them a chance to put that right before we posted the cards.
 

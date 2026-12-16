@@ -6,17 +6,18 @@ interface Props {
   src: string;
   alt?: string;
   caption?: string;
+  placement?: 'inset' | 'prose' | 'wide' | 'bleed';
   lightbox?: boolean;
   artefact?: { src: string; label: string };
 }
 
-const { src, alt, caption, lightbox = false, artefact } = Astro.props;
+const { src, alt, caption, placement = 'prose', lightbox = false, artefact } = Astro.props;
 const filename = src.split('/').pop();
 if (!src.startsWith('/assets/') || !existsSync(resolve(process.cwd(), 'public', src.slice(1)))) throw new Error('Missing local portfolio image: ' + src);
 const url = import.meta.env.BASE_URL.replace(/\/$/, '') + src.split('/').map(encodeURIComponent).join('/');
 const hasCaption = caption || Astro.slots.has('default');
 ---
-<figure data-artefact={artefact ? '' : undefined} data-portfolio-figure={lightbox && !artefact ? '' : undefined}>
+<figure data-placement={placement} data-artefact={artefact ? '' : undefined} data-portfolio-figure={lightbox && !artefact ? '' : undefined}>
   <img loading="lazy" src={url} alt={alt ?? caption ?? filename.replace(/\.[^.]+$/, '').replaceAll('-', ' ')} />
   {(hasCaption || artefact) && (
     <figcaption>{caption}<slot />{artefact && <Attachment {...artefact} />}</figcaption>

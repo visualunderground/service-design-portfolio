@@ -257,9 +257,30 @@ figcaption { margin-top: .5rem; color: var(--text-muted); font: .875rem/1.375rem
   color: var(--emphasis);
 }
 .editorial figure { margin-block: var(--editorial-media); }
-.editorial figure:has(img):not(.gallery figure),
-.editorial .columns:has(> div > figure img) {
-  max-width: var(--measure);
+.editorial figure:has(img):not(.gallery figure) {
+  max-width: var(--figure-width, var(--measure));
+  margin-inline: auto;
+}
+.editorial figure[data-placement="inset"] { --figure-width: 30rem; }
+.editorial figure[data-placement="wide"] { --figure-width: var(--outer); }
+/* Measure the page width inside the scrollbar so full-bleed media cannot overflow it. */
+html:has(.editorial [data-placement="bleed"]) { container-type: inline-size; }
+.editorial [data-placement="bleed"]:not(.gallery figure, .columns > div > figure) {
+  --figure-width: none;
+  width: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
+}
+.editorial [data-placement="bleed"]:not(.gallery figure, .columns > div > figure) :is(img, .image-lightbox-trigger) {
+  border-radius: 0;
+}
+.editorial [data-placement="bleed"]:not(.gallery figure, .columns > div > figure) > .image-lightbox-trigger:focus-visible {
+  outline-offset: -4px;
+}
+.editorial :is([data-placement="wide"], [data-placement="bleed"]):not(.gallery figure) :is(img, .image-lightbox-trigger) {
+  width: 100%;
+}
+.editorial :is([data-placement="wide"], [data-placement="bleed"]) > figcaption {
+  max-width: min(var(--measure), calc(100cqw - var(--gutter) * 2));
   margin-inline: auto;
 }
 .editorial figure img { margin-inline: auto; }
@@ -333,6 +354,11 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 }
 .editorial .columns { margin-block: var(--editorial-paragraph); }
 .editorial .columns:has(> div > figure) { margin-block: var(--editorial-media); }
+.editorial .columns:has(> div > figure img) {
+  max-width: var(--outer);
+  margin-inline: auto;
+  align-items: start;
+}
 .editorial .columns > div > figure { margin-block: 0; }
 .case-study-hero {
   --hero-background: #062349;

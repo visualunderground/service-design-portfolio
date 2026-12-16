@@ -14,15 +14,16 @@ import CaseStudyHero from '../components/CaseStudyHero.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/portfolio.css';
 
-export function getStaticPaths() {
-  const pages = import.meta.glob([
+export async function getStaticPaths() {
+  const pages = Object.values(import.meta.glob([
     '../../content/index.mdx',
     '../../content/about.mdx',
     '../../content/design-approach.mdx',
     '../../content/behind-the-scenes/index.mdx',
     '../../content/projects/*.mdx',
-  ], { eager: true });
-  const routes = Object.values(pages).map(page => ({
+  ], { eager: true }));
+  if (import.meta.env.DEV) pages.push(await import('../../content/previews/editorial-media.mdx'));
+  const routes = pages.map(page => ({
     params: { slug: page.frontmatter.route.replace(/^\/|\/$/g, '') || undefined },
     props: { page },
   }));

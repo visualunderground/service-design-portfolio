@@ -28,7 +28,7 @@ Use these landmarks so readers can find their way through the portfolio. Let the
 | `### Design problem` | One concise question or challenge inside the `Challenge` component. Leave room for more than one possible approach. |
 | Project-specific sections | Use sentence case. Give each major decision, discovery or turning point an H2. Use H3s for parts of the same story. Check that each heading fits everything beneath it. |
 | `## Outcomes` | What changed, for whom, and what evidence you have. |
-| `## Key takeaways` | A moment that changed your thinking and what you’d repeat or do differently. One specific reflection can be enough. |
+| `## Reflection` | A moment that changed your thinking and what you’d repeat or do differently. One specific reflection can be enough. |
 
 ## Make the thinking visible
 
@@ -45,6 +45,10 @@ Use **I** for your own observations, proposals and decisions. Use **we** for sha
 ## Give figures a purpose
 
 Introduce the question a figure helps answer. Use a short sentence-case caption to draw attention to what matters, such as *Where teams struggled at each stage of the Double Diamond*. Omit the full stop on a label. Give informative images meaningful alt text and make sure the main point is clear without opening the image.
+
+Use the default `prose` placement for figures that sit comfortably with the surrounding text. Choose `placement="inset"` for a small object or detail, and `placement="wide"` when a map, diagram or photograph benefits from extra room. Use `placement="bleed"` sparingly for a standalone image that can carry a section at full viewport width. Add `lightbox` when readers benefit from inspecting detail at any placement.
+
+Use `Columns` with a `Figure` inside each of two `Column` blocks when seeing the images together helps the reader compare them. Give each image its own caption and keep the reading order meaningful when the pair stacks on a small screen.
 
 ## Match the claim to the evidence
 

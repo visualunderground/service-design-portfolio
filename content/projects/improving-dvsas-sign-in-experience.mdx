@@ -49,7 +49,7 @@ I ran a 5 Whys workshop to explore what might be causing these problems. We iden
 
 I mapped the journeys for setting and answering security questions and managing passwords, then added data from Google Analytics to the maps. This helped us see where people were dropping out of the journeys, including where they were being asked to answer their security questions.
 
-<Figure src="/assets/projects/improving-dvsas-sign-in-experience/sign-in-artefact-2.png">
+<Figure src="/assets/projects/improving-dvsas-sign-in-experience/sign-in-artefact-2.png" placement="wide">
 
 The wider problem: nine journeys spanning around 60 screens and three communication channels.
 
@@ -57,17 +57,21 @@ The wider problem: nine journeys spanning around 60 screens and three communicat
 
 We knew people were struggling to answer their security questions, but we didn't know why. Had they forgotten their answers, made a mistake when setting them, or was there a problem with the technology?
 
+---
+
 ## Preventing problems at account setup
 
 We didn't have time for further usability testing, so another interaction designer and I reviewed the journeys independently and compared our findings. Between us, we identified 32 opportunities for improvement.
 
 I paid particular attention to how people set their security questions. The service selected a question by default, so people could enter an answer without considering whether another question would be easier to remember. The two questions appeared on consecutive, very similar screens. I could see how someone might think the first page had reloaded and enter the same answer again.
 
-<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-as-is.png" alt="Original password wireflows" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-1.pdf", label: "View original password wireflows (PDF)" }} />
+<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-as-is.png" alt="Original password wireflows" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-1.pdf", label: "View original password wireflows (PDF)" }} placement="wide"/>
 
 I proposed removing the default selections, explaining why the questions mattered and putting both questions on the same screen. I also wanted people to be able to check the answers they'd entered before confirming them, without exposing them to anyone looking over their shoulder.
 
 I thought a little more effort when setting the questions was worthwhile if it meant people could get back into the service without needing help later.
+
+---
 
 ## Making it easier to recover access
 
@@ -83,9 +87,9 @@ We prioritised how people set their security questions. If our hypotheses were r
 
 As the changes went live, we continued to monitor how many people completed the digital journeys and how many calls we received.
 
-<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-stories.png" alt="Annotated password user stories" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-2.pdf", label: "View annotated password user stories (PDF)" }} />
+<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-stories.png" alt="Annotated password user stories" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-2.pdf", label: "View annotated password user stories (PDF)" }} placement="wide"/>
 
-<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-to-be.png" alt="Proposed revised password wireflows" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-3.pdf", label: "View revised password wireflows (PDF)" }} />
+<Figure src="/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-to-be.png" alt="Proposed revised password wireflows" artefact={{ src: "/assets/projects/improving-dvsas-sign-in-experience/password-wireflows-3.pdf", label: "View revised password wireflows (PDF)" }} placement="wide"/>
 
 ---
 
@@ -93,14 +97,13 @@ As the changes went live, we continued to monitor how many people completed the 
 
 <Metrics>
   <Metric value="53%" description="fewer password-related support calls by the end of development" />
+  <Metric value="" description="" />
   <Metric value="212%" description="of the original target achieved" />
 </Metrics>
 
 We met our target of reducing password-related calls by 25% within three development sprints. The analysis and design work was already done, the engineers were familiar with the remaining changes and there was relatively little development work left. DVSA's product management team decided to complete the backlog.
 
----
-
-## Key takeaways
+### Reflection
 
 I often joke that a call is a failure of digital. In a service like this, having to call for help when you're trying to get on with your job is a poor outcome, however good the person on the other end of the phone is.
 
