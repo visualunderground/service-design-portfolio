@@ -16,7 +16,7 @@ Keep ordinary text, lists, quotations and headings in Markdown. Use `Challenge` 
 </Metrics>
 ```
 
-Place local images and documents under `public/assets/`, grouped by project. In MDX use paths starting with `/assets/`. Provide meaningful alt text for informative images and empty alt text for decorative images. Use captions for context.
+Place local images and documents under `public/assets/`, grouped by project. In MDX use paths starting with `/assets/`. Provide meaningful alt text for informative images and empty alt text for decorative images. Use captions for context. Gallery and editorial lightboxes share a full-screen viewer with captions beneath the image and a link to the original.
 
 | Figure purpose | Authoring convention |
 |---|---|
@@ -48,7 +48,17 @@ For a side-by-side comparison, use the existing `Columns` and put one `Figure` i
 
 Run `npm run dev` and open `/editorial-media-preview/` to review the placements and figure pair with existing portfolio imagery. The route is available in the development server.
 
-The Photos gallery retains its lightbox. Its entries live in `content/behind-the-scenes/` and use caption and order frontmatter. Both `/photos/` and `/behind-the-scenes/` render the gallery. The résumé is intentionally unpublished. The route allowlist is in `src/pages/[...slug].astro`.
+The résumé is intentionally unpublished. The route allowlist is in `src/pages/[...slug].astro`.
+
+## Author a Photos entry
+
+Both `/photos/` and `/behind-the-scenes/` show the same contact sheet. Add an MDX entry under `content/behind-the-scenes/` with a `caption`, a numeric `order` and a `Figure` using a local image. An empty caption falls back to the entry title.
+
+Photos keep their original proportions in equal-height rows with 3px gutters. Rows aim for 200px on desktop, and a partial final row stays left-aligned. Below 28rem (448px at the default font size), each row holds one full-width photo. Justified rows hold at most two photos from 28rem up to 40rem (640px) and at most three from 40rem up to 60rem (960px). At 60rem and above, the available width determines the row size.
+
+Captions appear on hover or keyboard focus. Press Escape to dismiss a caption. Open a thumbnail by clicking, tapping or pressing Enter to see the image and its caption in the full-screen viewer. Previous and Next, or the left and right arrow keys, move through the ordered gallery and wrap at either end. The original image link opens in a new tab. Close or Escape returns focus to the thumbnail that opened the dialog.
+
+For an animated GIF, put a full-frame still alongside it with `.png` appended to the filename, for example `demo.gif.png` beside `demo.gif`. The gallery uses the still in the contact sheet and dialog when the reader prefers reduced motion.
 
 ## Design system
 

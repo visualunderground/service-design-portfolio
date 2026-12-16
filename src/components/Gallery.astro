@@ -1,13 +1,108 @@
 ---
-import Figure from './PortfolioMedia.astro';
+import Figure from './GalleryFigure.astro';
+
 const entries = Object.values(import.meta.glob('../../content/behind-the-scenes/*.mdx', { eager: true })).filter(page => page.frontmatter.caption !== undefined)
   .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 ---
 <div class="gallery">
-  {entries.map(({ Content, frontmatter }) => (
+  {entries.map(({ Content, frontmatter }, index) => (
     <article data-gallery-item>
       <Content components={{ Figure }} />
-      <p class="gallery-caption">{frontmatter.caption || frontmatter.title}</p>
+      <div class="gallery-caption">
+        <p id={`gallery-caption-${index + 1}`}>{frontmatter.caption || frontmatter.title}</p>
+      </div>
     </article>
   ))}
 </div>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('.gallery')) {
+    const items = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-item]'), (element) => {
+      const image = element.querySelector<HTMLImageElement>('img[width][height]')!;
+      const caption = element.querySelector<HTMLElement>('.gallery-caption > p')!;
+      return { element, caption, ratio: Number(image.getAttribute('width')) / Number(image.getAttribute('height')) };
+    });
+
+    let previousWidth = 0;
+    let previousRowLimit = Infinity;
+    function layOut() {
+      const width = gallery.getBoundingClientRect().width;
+      const style = getComputedStyle(gallery);
+      const rowLimit = Number(style.getPropertyValue('--gallery-row-limit')) || Infinity;
+      // CSS lays out the single-column gallery without calculated widths.
+      if (!width || rowLimit === 1 || (width === previousWidth && rowLimit === previousRowLimit)) return;
+      previousWidth = width;
+      previousRowLimit = rowLimit;
+      const gap = parseFloat(style.columnGap);
+      const target = Math.min(200, Math.max(112, width / 4));
+      let start = 0;
+      let ratio = 0;
+
+      function rowHeight(end: number, totalRatio: number) {
+        return (width - gap * (end - start - 1)) / totalRatio;
+      }
+
+      function sizeRow(end: number, height: number) {
+        for (let index = start; index < end; index++) {
+          const item = items[index];
+          // Round down so flexbox can keep every item in the row at fractional widths.
+          const itemWidth = Math.floor(item.ratio * height * 64) / 64;
+          item.element.style.setProperty('--gallery-item-width', `${itemWidth}px`);
+        }
+        start = end;
+        ratio = 0;
+      }
+
+      for (let index = 0; index < items.length; index++) {
+        const nextRatio = ratio + items[index].ratio;
+        const withImage = rowHeight(index + 1, nextRatio);
+        if (withImage <= target) {
+          const withoutImage = ratio ? rowHeight(index, ratio) : Infinity;
+          // Choose the row break that stays closest to the target height.
+          if (withoutImage - target < target - withImage) {
+            sizeRow(index, withoutImage);
+            // Consider this image again as the first item of the following row.
+            index--;
+          } else {
+            sizeRow(index + 1, withImage);
+          }
+        } else if (index - start + 1 === rowLimit && index < items.length - 1) {
+          sizeRow(index + 1, withImage);
+        } else {
+          ratio = nextRatio;
+        }
+      }
+      if (start < items.length) sizeRow(items.length, target);
+    }
+
+    layOut();
+    new ResizeObserver(layOut).observe(gallery);
+    window.addEventListener('resize', layOut);
+
+    const captionObserver = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        const scrollable = target.scrollHeight > target.clientHeight;
+        if (scrollable) target.setAttribute('tabindex', '0');
+        else target.removeAttribute('tabindex');
+      }
+    });
+
+    for (const { element, caption } of items) {
+      captionObserver.observe(caption);
+      function resetCaption() {
+        if (!element.matches(':hover, :has(:focus-visible)')) element.removeAttribute('data-caption-dismissed');
+      }
+      element.addEventListener('pointerleave', resetCaption);
+      element.addEventListener('focusout', () => queueMicrotask(resetCaption));
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || document.querySelector('.image-lightbox[open]')) return;
+      for (const { element, caption } of items) {
+        if (getComputedStyle(caption).visibility !== 'visible') continue;
+        element.setAttribute('data-caption-dismissed', '');
+        if (document.activeElement === caption) element.querySelector('button')?.focus();
+      }
+    });
+  }
+</script>

@@ -1,6 +1,8 @@
 ---
 import Attachment from './Attachment.astro';
+import { imageMetadata } from 'astro/assets/utils';
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 interface Props {
   src: string;
@@ -8,17 +10,29 @@ interface Props {
   caption?: string;
   placement?: 'inset' | 'prose' | 'wide' | 'bleed';
   lightbox?: boolean;
+  gallery?: boolean;
   artefact?: { src: string; label: string };
 }
 
-const { src, alt, caption, placement = 'prose', lightbox = false, artefact } = Astro.props;
+const { src, alt, caption, placement = 'prose', lightbox = false, gallery = false, artefact } = Astro.props;
 const filename = src.split('/').pop();
-if (!src.startsWith('/assets/') || !existsSync(resolve(process.cwd(), 'public', src.slice(1)))) throw new Error('Missing local portfolio image: ' + src);
+const localPath = resolve(process.cwd(), 'public', src.slice(1));
+if (!src.startsWith('/assets/') || !existsSync(localPath)) throw new Error('Missing local portfolio image: ' + src);
 const url = import.meta.env.BASE_URL.replace(/\/$/, '') + src.split('/').map(encodeURIComponent).join('/');
+const dimensions = gallery ? await imageMetadata(await readFile(localPath), src) : undefined;
+const still = dimensions?.format === 'gif' && existsSync(`${localPath}.png`) ? `${url}.png` : undefined;
+const imageAlt = alt ?? caption ?? filename.replace(/\.[^.]+$/, '').replaceAll('-', ' ');
 const hasCaption = caption || Astro.slots.has('default');
 ---
-<figure data-placement={placement} data-artefact={artefact ? '' : undefined} data-portfolio-figure={lightbox && !artefact ? '' : undefined}>
-  <img loading="lazy" src={url} alt={alt ?? caption ?? filename.replace(/\.[^.]+$/, '').replaceAll('-', ' ')} />
+<figure style={dimensions && `--gallery-ratio: ${dimensions.width / dimensions.height}`} data-placement={placement} data-artefact={artefact ? '' : undefined} data-portfolio-figure={lightbox && !artefact ? '' : undefined}>
+  {still ? (
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+      <img loading="lazy" src={url} alt={imageAlt} width={dimensions?.width} height={dimensions?.height} />
+    </picture>
+  ) : (
+    <img loading="lazy" src={url} alt={imageAlt} width={dimensions?.width} height={dimensions?.height} />
+  )}
   {(hasCaption || artefact) && (
     <figcaption>{caption}<slot />{artefact && <Attachment {...artefact} />}</figcaption>
   )}

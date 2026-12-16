@@ -1,13 +1,40 @@
 <dialog class="image-lightbox" aria-labelledby="image-lightbox-title">
   <div class="image-lightbox__content">
-    <header class="image-lightbox__controls">
-      <h2 id="image-lightbox-title">Image detail</h2>
-      <form method="dialog">
-        <button type="submit" autofocus>Close</button>
-      </form>
-    </header>
-    <img class="image-lightbox__image" alt="" />
-    <p class="image-lightbox__caption" hidden></p>
+    <h2 class="visually-hidden" id="image-lightbox-title">Image detail</h2>
+    <p class="image-lightbox__counter" data-gallery-control hidden>
+      <span data-image-position aria-hidden="true"></span>
+      <span class="visually-hidden" id="image-lightbox-status" role="status" aria-atomic="true"></span>
+    </p>
+    <form class="image-lightbox__close" method="dialog">
+      <button class="image-lightbox__control" type="submit" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+        <span class="image-lightbox__tooltip" aria-hidden="true">Close</span>
+      </button>
+    </form>
+    <button class="image-lightbox__control image-lightbox__previous" type="button" aria-label="Previous image" data-gallery-control hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+        <path d="m15 5-7 7 7 7" />
+      </svg>
+      <span class="image-lightbox__tooltip" aria-hidden="true">Previous</span>
+    </button>
+    <button class="image-lightbox__control image-lightbox__next" type="button" aria-label="Next image" data-gallery-control hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+        <path d="m9 5 7 7-7 7" />
+      </svg>
+      <span class="image-lightbox__tooltip" aria-hidden="true">Next</span>
+    </button>
+    <figure class="image-lightbox__figure">
+      <img class="image-lightbox__image" alt="" />
+      <figcaption class="image-lightbox__caption" id="image-lightbox-caption" hidden></figcaption>
+    </figure>
+    <a class="image-lightbox__control image-lightbox__original" target="_blank" rel="noopener" aria-label="Open original image (new tab)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+        <path d="M13 5h6v6m0-6-8 8m6 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" />
+      </svg>
+      <span class="image-lightbox__tooltip" aria-hidden="true">Open original (new tab)</span>
+    </a>
   </div>
 </dialog>
 
@@ -15,44 +42,147 @@
   const dialog = document.querySelector<HTMLDialogElement>('.image-lightbox');
 
   if (dialog && typeof dialog.showModal === 'function') {
-    const enlarged = dialog.querySelector<HTMLImageElement>('.image-lightbox__image')!;
-    const caption = dialog.querySelector<HTMLParagraphElement>('.image-lightbox__caption')!;
+    const viewer = dialog.querySelector<HTMLElement>('.image-lightbox__content')!;
+    const title = viewer.querySelector<HTMLHeadingElement>('#image-lightbox-title')!;
+    const photo = viewer.querySelector<HTMLImageElement>('.image-lightbox__image')!;
+    const caption = viewer.querySelector<HTMLElement>('.image-lightbox__caption')!;
+    const position = viewer.querySelector<HTMLElement>('[data-image-position]')!;
+    const announcement = viewer.querySelector<HTMLElement>('#image-lightbox-status')!;
+    const close = viewer.querySelector<HTMLButtonElement>('.image-lightbox__close button')!;
+    const original = viewer.querySelector<HTMLAnchorElement>('.image-lightbox__original')!;
+    const galleryControls = viewer.querySelectorAll<HTMLElement>('[data-gallery-control]');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     let trigger: HTMLButtonElement | undefined;
+    let activeIndex: number | undefined;
 
-    const images = document.querySelectorAll<HTMLImageElement>(
-      '.editorial [data-portfolio-figure] > img, .gallery [data-gallery-item] > figure:not([data-artefact]) > img',
+    const galleryEntries = Array.from(document.querySelectorAll<HTMLElement>(
+      '.gallery [data-gallery-item] > figure:not([data-artefact]) > :is(img, picture)',
+    ), (media) => ({
+      media,
+      image: media instanceof HTMLImageElement ? media : media.querySelector('img')!,
+      caption: media.closest('[data-gallery-item]')!.querySelector<HTMLElement>('.gallery-caption > p'),
+      still: media.querySelector('source')?.getAttribute('srcset'),
+    }));
+
+    function updateCaptionFocus() {
+      if (caption.scrollHeight > caption.clientHeight) caption.tabIndex = 0;
+      else caption.removeAttribute('tabindex');
+    }
+
+    new ResizeObserver(updateCaptionFocus).observe(caption);
+
+    function showImage(image: HTMLImageElement, description: string, source = image.currentSrc || image.src) {
+      photo.alt = image.alt;
+      for (const name of ['width', 'height']) {
+        const size = image.getAttribute(name);
+        if (size) photo.setAttribute(name, size);
+        else photo.removeAttribute(name);
+      }
+      photo.src = source;
+      original.href = image.src;
+      caption.textContent = description;
+      caption.hidden = !description;
+      caption.scrollTop = 0;
+      if (dialog.open) updateCaptionFocus();
+    }
+
+    function gallerySource(entry: (typeof galleryEntries)[number]) {
+      return motionPreference.matches && entry.still ? entry.still : entry.image.src;
+    }
+
+    function showGalleryImage(index: number) {
+      activeIndex = index;
+      const entry = galleryEntries[index];
+      const description = entry.caption?.textContent?.trim() || '';
+      showImage(entry.image, description, gallerySource(entry));
+      position.textContent = `${index + 1} / ${galleryEntries.length}`;
+      const detail = description || entry.image.alt;
+      announcement.textContent = `Image ${index + 1} of ${galleryEntries.length}.${detail ? ` ${detail}` : ''}`;
+    }
+
+    function move(offset: number) {
+      if (activeIndex === undefined) return;
+      showGalleryImage((activeIndex + offset + galleryEntries.length) % galleryEntries.length);
+    }
+
+    viewer.querySelector('.image-lightbox__previous')!.addEventListener('click', () => move(-1));
+    viewer.querySelector('.image-lightbox__next')!.addEventListener('click', () => move(1));
+    motionPreference.addEventListener('change', () => {
+      if (!dialog.open || activeIndex === undefined) return;
+      const entry = galleryEntries[activeIndex];
+      if (entry.still) photo.src = gallerySource(entry);
+    });
+
+    const editorialImages = document.querySelectorAll<HTMLImageElement>(
+      '.editorial [data-portfolio-figure]:not(.gallery figure) > img',
     );
 
-    for (const image of images) {
-      const figure = image.parentElement!;
-      const galleryCaption = figure.closest('[data-gallery-item]')?.querySelector('.gallery-caption');
-      const description = (figure.querySelector('figcaption') ?? galleryCaption)?.textContent?.trim();
+    function wrapTrigger(media: HTMLElement, label?: string) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'image-lightbox-trigger';
       button.setAttribute('aria-haspopup', 'dialog');
-      const label = galleryCaption ? description || image.alt : image.alt || description;
       button.setAttribute('aria-label', label ? `Enlarge image: ${label}` : 'Enlarge image');
-      image.replaceWith(button);
-      button.append(image);
+      media.replaceWith(button);
+      button.append(media);
+      return button;
+    }
 
+    function open(button: HTMLButtonElement) {
+      trigger = button;
+      const gallery = activeIndex !== undefined;
+      for (const control of galleryControls) control.hidden = !gallery;
+      title.textContent = gallery ? 'Photo gallery' : 'Image detail';
+      if (gallery) dialog.setAttribute('aria-describedby', announcement.id);
+      else if (!caption.hidden) dialog.setAttribute('aria-describedby', caption.id);
+      else dialog.removeAttribute('aria-describedby');
+      dialog.showModal();
+    }
+
+    galleryEntries.forEach(({ media, image, caption }, index) => {
+      const button = wrapTrigger(media, image.alt);
+      if (caption) button.setAttribute('aria-describedby', caption.id);
       button.addEventListener('click', () => {
-        trigger = button;
-        enlarged.alt = image.alt;
-        enlarged.src = image.currentSrc || image.src;
-        caption.textContent = description || '';
-        caption.hidden = !description;
-        dialog.showModal();
-        dialog.scrollTop = 0;
+        showGalleryImage(index);
+        open(button);
+      });
+    });
+
+    for (const image of editorialImages) {
+      const description = image.parentElement!.querySelector('figcaption')?.textContent?.trim();
+      const button = wrapTrigger(image, image.alt || description);
+      button.addEventListener('click', () => {
+        activeIndex = undefined;
+        showImage(image, description || '');
+        open(button);
       });
     }
 
+    dialog.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'Tab') {
+        const boundary = event.shiftKey ? close : original;
+        if (document.activeElement === boundary) {
+          event.preventDefault();
+          (event.shiftKey ? original : close).focus();
+        }
+        return;
+      }
+      if (activeIndex === undefined || event.shiftKey || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
     dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
+      if (activeIndex !== undefined) return;
+      if (event.target === dialog || event.target === viewer || event.target === photo.parentElement) dialog.close();
     });
 
     dialog.addEventListener('close', () => {
-      enlarged.removeAttribute('src');
+      // The close event is queued, and the viewer may already have been reopened.
+      if (dialog.open) return;
+      photo.removeAttribute('src');
+      activeIndex = undefined;
       trigger?.focus({ preventScroll: true });
       trigger = undefined;
     });

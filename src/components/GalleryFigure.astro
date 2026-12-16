@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Figure from './PortfolioMedia.astro';
+
+type Props = Omit<ComponentProps<typeof Figure>, 'gallery'>;
+---
+{Astro.slots.has('default') ? (
+  <Figure {...Astro.props} gallery><slot /></Figure>
+) : (
+  <Figure {...Astro.props} gallery />
+)}

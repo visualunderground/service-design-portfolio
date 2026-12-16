@@ -86,7 +86,7 @@ const components = {
   {hasArticleHero ? (
     <main id="main" tabindex="-1">
       <CaseStudyHero title={frontmatter.title} subtitle={frontmatter.subtitle} details={frontmatter.projectDetails} />
-      <div class:list={['site-main editorial case-study-body', { 'photo-gallery-body': isPhotoGallery }]}>
+      <div class="site-main editorial case-study-body">
         {frontmatter.cover && frontmatter.showCover !== false && <Figure src={frontmatter.cover} alt="" />}
         <Content components={components} />
       </div>
